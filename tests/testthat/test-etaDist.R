@@ -6,7 +6,9 @@ test_that("the eta distribution catalog is a subset of the prior catalog", {
   expect_true(all(nzchar(.e$quantile)))
   ## every declared parameter appears in its own quantile template
   for (.i in seq_len(nrow(.e))) {
-    if (!nzchar(.e$parNames[.i])) next
+    if (!nzchar(.e$parNames[.i])) {
+      next
+    }
     for (.p2 in strsplit(.e$parNames[.i], ",", fixed = TRUE)[[1]]) {
       expect_true(grepl(paste0("{", .p2, "}"), .e$quantile[.i], fixed = TRUE), info = paste0(.e$name[.i], ": ", .p2))
     }
@@ -251,7 +253,9 @@ test_that("declarations survive rcm reordering and lotriMatInv", {
   .lst <- lotriMatInv(.x)
   .found <- unlist(lapply(.lst, function(.m) {
     .d <- attr(.m, "lotriEtaDists")
-    if (is.null(.d)) return(NULL)
+    if (is.null(.d)) {
+      return(NULL)
+    }
     stats::setNames(.d, dimnames(.m)[[1]])
   }))
   expect_equal(unname(.found[names(.found) == "eta.cl"]), "dgamma(aCl, bCl)")

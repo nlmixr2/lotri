@@ -637,12 +637,18 @@ lotriDataFrameToLotriExpression <- function(data, useIni = FALSE) {
     .mats <- as.list(mat)
   }
   for (.m in .mats) {
-    if (!is.matrix(.m)) next
+    if (!is.matrix(.m)) {
+      next
+    }
     .d <- attr(.m, "lotriEtaDists")
-    if (is.null(.d)) next
+    if (is.null(.d)) {
+      next
+    }
     .dn <- dimnames(.m)[[1]]
     for (.i in seq_along(.d)) {
-      if (is.na(.d[.i])) next
+      if (is.na(.d[.i])) {
+        next
+      }
       .e <- try(str2lang(paste0("dist(", .dn[.i], ") ~ ", .d[.i])), silent = TRUE)
       if (inherits(.e, "try-error")) {
         warning("cannot deparse the distribution declared on '", .dn[.i], "': ", .d[.i], call. = FALSE)

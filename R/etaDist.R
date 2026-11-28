@@ -73,7 +73,9 @@
 #' @noRd
 #' @author Matthew L. Fidler
 .lotriEtaDistTable <- function() {
-  if (!is.null(.lotriEtaDistCache$tab)) return(.lotriEtaDistCache$tab)
+  if (!is.null(.lotriEtaDistCache$tab)) {
+    return(.lotriEtaDistCache$tab)
+  }
   ## keep the trailing empty field (stdNormal takes no arguments, so its roles
   ## field is ""), which strsplit() would otherwise drop and shift the parse
   .l <- strsplit(paste0(.lotriEtaDistDefs, "|"), "|", fixed = TRUE)
@@ -190,7 +192,9 @@ lotriEtaDists <- function() {
   .tab <- .lotriEtaDistTable()
   for (.col in c("name", "camelName", "stanName")) {
     .w <- which(.tab[[.col]] == nm)
-    if (length(.w) == 1L) return(.tab[.w, ])
+    if (length(.w) == 1L) {
+      return(.tab[.w, ])
+    }
   }
   NULL
 }
@@ -371,11 +375,15 @@ lotriEtaDistNormalize <- function(x) {
 #' @noRd
 #' @author Matthew L. Fidler
 .lotriResolveEtaDists <- function(ret, etaDists) {
-  if (length(etaDists) == 0L) return(ret)
+  if (length(etaDists) == 0L) {
+    return(ret)
+  }
   .isList <- !is.matrix(ret) && (inherits(ret, "list") || inherits(ret, "lotri"))
   .mats <- if (.isList) as.list(ret) else list(ret)
   .dst <- lapply(.mats, function(m) {
-    if (!is.matrix(m)) return(character(0))
+    if (!is.matrix(m)) {
+      return(character(0))
+    }
     rep(NA_character_, dim(m)[1])
   })
   .seen <- character(0)
@@ -388,9 +396,13 @@ lotriEtaDistNormalize <- function(x) {
     .found <- FALSE
     for (.k in seq_along(.mats)) {
       .m <- .mats[[.k]]
-      if (!is.matrix(.m)) next
+      if (!is.matrix(.m)) {
+        next
+      }
       .dn <- dimnames(.m)[[1]]
-      if (is.null(.dn) || !(.nm %in% .dn)) next
+      if (is.null(.dn) || !(.nm %in% .dn)) {
+        next
+      }
       .at <- match(.nm, .dn)
       .same <- attr(.m, "lotriSame")
       if (!is.null(.same) && .same[.at] != 0L) {
@@ -425,7 +437,9 @@ lotriEtaDistNormalize <- function(x) {
     }
   }
   for (.k in seq_along(.mats)) {
-    if (all(is.na(.dst[[.k]]))) next
+    if (all(is.na(.dst[[.k]]))) {
+      next
+    }
     .m <- .mats[[.k]]
     .lotriCheckEtaDistBlocks(.m, .dst[[.k]])
     attr(.m, "lotriEtaDists") <- .dst[[.k]]
@@ -555,17 +569,29 @@ lotriEtaDistNormalize <- function(x) {
 #' @noRd
 #' @author Matthew L. Fidler
 .lotriEtaDistImplyVariance <- function(x) {
-  if (!is.call(x)) return(x)
+  if (!is.call(x)) {
+    return(x)
+  }
   .declared <- .lotriAllEtaLhsNames(x)
   .add <- function(y) {
     ## the name a `dist()`/`etaDist()` line names, or NULL
-    if (!.lotriIsEtaDistLine(y)) return(NULL)
+    if (!.lotriIsEtaDistLine(y)) {
+      return(NULL)
+    }
     .lhs <- as.list(y[[2]])[-1]
-    if (length(.lhs) != 1L) return(NULL)
+    if (length(.lhs) != 1L) {
+      return(NULL)
+    }
     .nm <- .lhs[[1]]
-    if (is.name(.nm)) .nm <- as.character(.nm)
-    if (!(is.character(.nm) && length(.nm) == 1L)) return(NULL)
-    if (.nm %in% .declared) return(NULL)
+    if (is.name(.nm)) {
+      .nm <- as.character(.nm)
+    }
+    if (!(is.character(.nm) && length(.nm) == 1L)) {
+      return(NULL)
+    }
+    if (.nm %in% .declared) {
+      return(NULL)
+    }
     ## only the first `dist()` on a name implies it; a second is the
     ## "more than one distribution" error, not a second random effect
     .declared <<- c(.declared, .nm)
@@ -575,13 +601,17 @@ lotriEtaDistNormalize <- function(x) {
     .out <- list(quote(`{`))
     for (.i in seq_along(x)[-1]) {
       .imp <- .add(x[[.i]])
-      if (!is.null(.imp)) .out[[length(.out) + 1L]] <- .imp
+      if (!is.null(.imp)) {
+        .out[[length(.out) + 1L]] <- .imp
+      }
       .out[[length(.out) + 1L]] <- x[[.i]]
     }
     return(as.call(.out))
   }
   ## a single unbraced line, ie `lotri(dist(eta.cl) ~ dgamma(a, b))`
   .imp <- .add(x)
-  if (is.null(.imp)) return(x)
+  if (is.null(.imp)) {
+    return(x)
+  }
   as.call(list(quote(`{`), .imp, x))
 }
