@@ -328,3 +328,12 @@ test_that("adding the roles column did not move any family's row", {
   expect_identical(.t$name[c(1L, 12L, 13L, 20L, 22L)], c("dnorm", "dexp", "dgamma", "dbeta", "dunif"))
   expect_equal(nrow(.t), 22L)
 })
+
+test_that("lotriEtaDistNormalize() matches arguments by name", {
+  .l <- lotriEtaDistNormalize(quote(dgamma(rate = b, shape = a)))
+  .c <- lotriEtaDistNormalize("dgamma(rate = b, shape = a)")
+  expect_identical(.l, .c)
+  expect_identical(.l$name, "dgamma")
+  expect_identical(.l$text, lotriEtaDistNormalize(quote(dgamma(a, b)))$text)
+  expect_error(lotriEtaDistNormalize(c("dgamma(a, b)", "dexp(a)")), "single distribution call")
+})

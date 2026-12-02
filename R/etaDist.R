@@ -135,9 +135,9 @@
 ##' latent random effect stays standard normal and is mapped through
 ##' `Phi()` and then this quantile function.
 ##'
-##' The extra `quantile` column is the 'rxode2' expression template for
-##' that inverse CDF.  `{u}` stands for the uniform value and each
-##' `{name}` for the distribution's parameter of that name; downstream
+##' The extra \code{quantile} column is the 'rxode2' expression template for
+##' that inverse CDF.  \code{\{u\}} stands for the uniform value and each
+##' \code{\{name\}} for the distribution's parameter of that name; downstream
 ##' packages substitute the model's own expressions into it.
 ##'
 ##' The `roles` column names what each argument DOES, comma separated in
