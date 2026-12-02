@@ -89,6 +89,23 @@ test_that("lotriNearPD rescales a posdefified matrix symmetrically", {
   }
 })
 
+test_that("lotriNearPD's posdefify rescale is exactly symmetric", {
+  # floating point rounding differs between X[j, i] * D[j] * D[i] and
+  # X[i, j] * D[i] * D[j]; with subnormal entries the difference is gross
+  x <- 2^-1074 * matrix(c(9, 12, 12, 16), 2, 2)
+  r <- lotriNearPD(x, posd.tol = 0.36)
+  expect_identical(r, t(r))
+  set.seed(42)
+  for (k in 1:50) {
+    n <- sample(3:8, 1)
+    a <- matrix(rnorm(2 * n), 2, n)
+    x <- crossprod(a)
+    diag(x) <- diag(x) * runif(n, 0.5, 1)
+    r <- lotriNearPD(x)
+    expect_identical(r, t(r))
+  }
+})
+
 test_that("lotriNearPD(only.values=TRUE) accepts input with dimnames", {
   ## The C wrapper used to copy the input's dimnames onto the result even
   ## when it was the length-n eigenvalue vector, which errors with

@@ -181,16 +181,13 @@ not_fast_path:
           }
           X = Q * Q2;
           vec D = sqrt(lotriPmaxC(Eps, o_diag)/X.diag());
-          mat DX(n, n);
-          mat D2(n, n);
-          for (arma::uword i = 0; i < n; ++i)  {
-            DX.col(i) = D % X.col(i);
-            D2.col(i).fill(D(i));
-          }
-          // X[j, i] * D[j] * D[i], as in Matrix::nearPD()
-          X = DX % D2;
+          // X[j, i] * D[j] * D[i], as in Matrix::nearPD().  Neither Q*diag(d)*Q'
+          // nor the rescale is exactly symmetric in floating point (the
+          // rounding differs between X[j, i] and X[i, j], grossly so for
+          // subnormal input), so average with the transpose afterwards.
+          X = X % (D * D.t());
+          X = 0.5*(X + X.t());
         }
-        // unneeded(?!): X <- (X + t(X))/2
         if (keepDiag) {
           X.diag()= diagX0;
         }
