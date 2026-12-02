@@ -179,9 +179,12 @@ mb <- microbenchmark(matf(testList),lotriMat(testList))
 
 print(mb)
 #> Unit: microseconds
-#>                expr     min       lq       mean  median       uq      max neval
-#>      matf(testList) 837.815 888.9985 1008.43213 921.535 1018.314 4783.866   100
-#>  lotriMat(testList)   2.108   3.2315    6.27242   5.271    9.147   19.293   100
+#>                expr      min       lq       mean    median        uq      max
+#>      matf(testList) 1392.810 1421.809 1608.47779 1453.8880 1580.3395 6928.522
+#>  lotriMat(testList)    3.627    4.103    6.73068    7.5945    8.3305   19.196
+#>  neval
+#>    100
+#>    100
 autoplot(mb)
 #> Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
 #> ℹ Please use tidy evaluation idioms with `aes()`.
