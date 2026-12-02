@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">lotri</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.5.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +37,19 @@
       <small>Source: <a href="https://github.com/nlmixr2/lotri/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="lotri-development-version">lotri (development version)<a class="anchor" aria-label="anchor" href="#lotri-development-version"></a></h2>
+<div class="section level3">
+<h3 id="internal-changes-development-version">Internal changes<a class="anchor" aria-label="anchor" href="#internal-changes-development-version"></a></h3>
+<ul><li><p>The compiled code now uses <code>Rcpp</code> and <code>RcppArmadillo</code> instead of <code>cpp4r</code> and <code>armadillo4r</code>. Both <code>.cpp</code> files use the <code>RcppArmadillo/Lighter</code> header; <code>Lightest</code> drops Rcpp sugar, which <code>RcppArmadilloSugar.h</code> itself needs, and clang refuses to compile it. The hand-written registration in <code>matlist.c</code> and the C API in <code>inst/include/lotri.h</code> are unchanged.</p></li>
+<li><p><code><a href="../reference/lotriNearPD.html">lotriNearPD()</a></code> skips the iterative Higham algorithm when the input is already positive definite and neither the eigenvalue projection nor the <code>posd.tol</code> clamp would change it (about 30% faster on such inputs).</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>
+<code>lotriNearPD(..., only.values = TRUE)</code> no longer errors with “dimnames applied to non-array”; the eigenvalues are returned as a plain vector as intended.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.5" id="lotri-105">lotri 1.0.5<a class="anchor" aria-label="anchor" href="#lotri-105"></a></h2><p class="text-muted">CRAN release: 2026-09-11</p>
 <div class="section level3">

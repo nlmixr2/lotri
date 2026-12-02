@@ -25,7 +25,8 @@ Rscript -e 'lintr::lint_package()'    # lint, as the lint.yaml CI job does
 
 CI checks both formatting (`format-check.yaml`) and lints (`lint.yaml`,
 `LINTR_ERROR_ON_LINT`), so run `air format .` and
-`lintr::lint_package()` before pushing. `air.toml` skips the DSL calls
+[`lintr::lint_package()`](https://lintr.r-lib.org/reference/lint.html)
+before pushing. `air.toml` skips the DSL calls
 ([`lotri()`](https://nlmixr2.github.io/lotri/reference/lotri.md),
 `ini()`, `model()`,
 [`quote()`](https://rdrr.io/r/base/substitute.html)), so spacing inside

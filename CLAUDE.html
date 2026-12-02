@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">lotri</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.5.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,7 +52,7 @@
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="ex">R</span> CMD build . <span class="kw">&amp;&amp;</span> <span class="ex">R</span> CMD check <span class="at">--as-cran</span> lotri_<span class="pp">*</span>.tar.gz</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="ex">air</span> format .                          <span class="co"># format R code (air 0.11.0, air.toml)</span></span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'lintr::lint_package()'</span>    <span class="co"># lint, as the lint.yaml CI job does</span></span></code></pre></div>
-<p>CI checks both formatting (<code>format-check.yaml</code>) and lints (<code>lint.yaml</code>, <code>LINTR_ERROR_ON_LINT</code>), so run <code>air format .</code> and <code>lintr::lint_package()</code> before pushing. <code>air.toml</code> skips the DSL calls (<code><a href="reference/lotri.html">lotri()</a></code>, <code>ini()</code>, <code>model()</code>, <code><a href="https://rdrr.io/r/base/substitute.html" class="external-link">quote()</a></code>), so spacing inside a <code><a href="reference/lotri.html">lotri()</a></code> call in <code>R/</code> must be fixed by hand. Put <code># fmt: skip</code> above a statement holding a literal matrix that air would explode one value per line. air moves a trailing <code>{ # nolint</code> into the function body, where it suppresses nothing; use <code># nolint next: &lt;linter&gt;.</code> on the line above instead.</p>
+<p>CI checks both formatting (<code>format-check.yaml</code>) and lints (<code>lint.yaml</code>, <code>LINTR_ERROR_ON_LINT</code>), so run <code>air format .</code> and <code><a href="https://lintr.r-lib.org/reference/lint.html" class="external-link">lintr::lint_package()</a></code> before pushing. <code>air.toml</code> skips the DSL calls (<code><a href="reference/lotri.html">lotri()</a></code>, <code>ini()</code>, <code>model()</code>, <code><a href="https://rdrr.io/r/base/substitute.html" class="external-link">quote()</a></code>), so spacing inside a <code><a href="reference/lotri.html">lotri()</a></code> call in <code>R/</code> must be fixed by hand. Put <code># fmt: skip</code> above a statement holding a literal matrix that air would explode one value per line. air moves a trailing <code>{ # nolint</code> into the function body, where it suppresses nothing; use <code># nolint next: &lt;linter&gt;.</code> on the line above instead.</p>
 <p>Set <code>NOT_CRAN=true</code> when running the suite locally, or the randomized property tests are skipped.</p>
 <p>After changing anything in <code>src/</code>, remove the stale objects (<code>rm -f src/*.o src/*.so</code>) before reinstalling; <code>make</code> will otherwise report “Nothing to be done” and quietly keep the old C.</p>
 </div>
