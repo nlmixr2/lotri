@@ -15,6 +15,11 @@
 
 ## Bug fixes
 
+* An initial estimate outside its bounds, or bounds in the wrong order, is now
+  an error, for example `tcl <- c(1, 10, 5)`.  The check existed, but its error
+  was never raised.  An estimate equal to one of its bounds is still accepted
+  (#73).
+
 * `lotriNearPD(..., only.values = TRUE)` no longer errors with "dimnames
   applied to non-array"; the eigenvalues are returned as a plain vector as
   intended.
