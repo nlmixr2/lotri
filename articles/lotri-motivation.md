@@ -179,9 +179,9 @@ mb <- microbenchmark(matf(testList),lotriMat(testList))
 
 print(mb)
 #> Unit: microseconds
-#>                expr     min       lq      mean   median        uq      max
-#>      matf(testList) 697.101 727.2350 860.35577 742.5780 1009.7720 4413.064
-#>  lotriMat(testList)   1.983   2.5185   3.77865   3.5855    4.2665   17.867
+#>                expr      min       lq       mean   median       uq      max
+#>      matf(testList) 1412.975 1453.466 1673.76992 1489.984 1944.407 7214.625
+#>  lotriMat(testList)    3.416    4.168    7.76045    7.289    8.115   90.138
 #>  neval
 #>    100
 #>    100

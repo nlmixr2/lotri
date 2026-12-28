@@ -46,8 +46,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>
-<code>lotriNearPD(..., only.values = TRUE)</code> no longer errors with “dimnames applied to non-array”; the eigenvalues are returned as a plain vector as intended.</li>
+<ul><li><p>An initial estimate outside its bounds, or bounds in the wrong order, is now an error, for example <code>tcl &lt;- c(1, 10, 5)</code>. The check existed, but its error was never raised. An estimate equal to one of its bounds is still accepted (<a href="https://github.com/nlmixr2/lotri/issues/73" class="external-link">#73</a>).</p></li>
+<li><p><code>lotriNearPD(..., only.values = TRUE)</code> no longer errors with “dimnames applied to non-array”; the eigenvalues are returned as a plain vector as intended.</p></li>
 </ul></div>
 </div>
     <div class="section level2">
