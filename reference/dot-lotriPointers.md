@@ -23,33 +23,33 @@ Matthew L. Fidler
 
 .lotriPointers()
 #> $lotriLstToMat
-#> <pointer: 0x7daba8fbc2f0>
+#> <pointer: 0x7f51c93e8b70>
 #> 
 #> $asLotriMat
-#> <pointer: 0x7daba8fb9ee0>
+#> <pointer: 0x7f51c93e6760>
 #> 
 #> $lotriSep
-#> <pointer: 0x7daba8fbe810>
+#> <pointer: 0x7f51c93eb090>
 #> 
 #> $lotriAllNames
-#> <pointer: 0x7daba8fbeda0>
+#> <pointer: 0x7f51c93eb620>
 #> 
 #> $lotriGetBounds
-#> <pointer: 0x7daba8fba5d0>
+#> <pointer: 0x7f51c93e6e50>
 #> 
 #> $lotriMaxNu
-#> <pointer: 0x7daba8fbe2b0>
+#> <pointer: 0x7f51c93eab30>
 #> 
 #> $isLotri
-#> <pointer: 0x7daba8fbec80>
+#> <pointer: 0x7f51c93eb500>
 #> 
 #> $lotriRcm
-#> <pointer: 0x7daba8fd0200>
+#> <pointer: 0x7f51c93fc580>
 #> 
 #> $lotriNearPDc
-#> <pointer: 0x7daba8fc4330>
+#> <pointer: 0x7f51c93f0be0>
 #> 
 #> $lotriNearPDsexp
-#> <pointer: 0x7daba8fc4980>
+#> <pointer: 0x7f51c93f1230>
 #> 
 ```
