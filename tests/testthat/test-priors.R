@@ -440,6 +440,22 @@ test_that("bad priors are errors", {
   expect_error(lotri({ a <- 1; prior() ~ dnorm(0, 1) }))
 })
 
+test_that("an R density that only looks like a Stan distribution is rejected, not evaluated", {
+  ## `dt(3, 0, 1)` used to be evaluated as stats::dt(), which is NaN with a
+  ## warning, and was kept as a normal prior with a NaN scale
+  .rejected <- function(code) {
+    .msg <- testthat::capture_messages(try(code, silent = TRUE))
+    paste(.msg, collapse = "\n")
+  }
+  expect_match(.rejected(lotri({ a <- 0.3; prior(a) ~ dt(3, 0, 1) })), "student_t")
+  expect_match(.rejected(lotri({ a <- 0.3; prior(a) ~ dnbinom(2, 0.5) })), "neg_binomial_2")
+  expect_match(.rejected(lotri({ a <- 0.3; prior(a) ~ dhyper(2, 3, 4) })), "hypergeometric")
+  expect_error(lotri({ a <- 0.3; prior(a) ~ dt(3, 0, 1) }), "lotri syntax errors above")
+
+  ## the numeric shorthand is unchanged
+  expect_error(lotri({ a <- 0.3; prior(a) ~ 0.5 }), NA)
+})
+
 test_that("lotriPriorDists() describes the supported distributions", {
   .d <- lotriPriorDists()
 

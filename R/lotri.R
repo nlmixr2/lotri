@@ -1184,6 +1184,13 @@ NULL
   if (is.null(.nm)) {
     return(FALSE)
   }
+  ## `dt(3, 0, 1)` is not a distribution lotri accepts, but it must reach
+  ## `.lotriPriorNormalize()` for its error rather than be evaluated as
+  ## `stats::dt()` and taken for a variance
+  .why <- .lotriDistNotAliased[.nm]
+  if (is.call(x) && !is.na(.why) && nzchar(.why)) {
+    return(TRUE)
+  }
   !is.null(.lotriPriorLookup(.nm))
 }
 
