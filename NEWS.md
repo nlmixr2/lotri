@@ -15,6 +15,11 @@
 
 ## Bug fixes
 
+* `prior(p1) ~ dt(3, 0, 1)` (and `dnbinom()` and `dhyper()`) now raises the
+  "parameterized differently" error that points to the Stan distribution.  The
+  call used to be evaluated as the R density, so `dt()` silently became a
+  normal prior with a `NaN` scale (#66).
+
 * An initial estimate outside its bounds, or bounds in the wrong order, is now
   an error, for example `tcl <- c(1, 10, 5)`.  The check existed, but its error
   was never raised.  An estimate equal to one of its bounds is still accepted
