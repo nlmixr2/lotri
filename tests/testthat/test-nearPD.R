@@ -77,6 +77,35 @@ test_that("test nearPD with same functions as Matrix", {
   }
 })
 
+test_that("lotriNearPD rescales a posdefified matrix symmetrically", {
+  # rank-1 input whose small diagonal is near posd.tol * max eigenvalue, so
+  # the posdefify step rescales rows and columns by quite different factors
+  x <- matrix(c(1, 1e-4, 1e-4, 1e-8), 2, 2)
+  r <- lotriNearPD(x)
+  expect_true(isSymmetric(r))
+  expect_equal(r[1, 2], 1e-4 / sqrt(2), tolerance = 1e-6)
+  if (requireNamespace("Matrix", quietly = TRUE)) {
+    expect_equal(r, as.matrix(Matrix::nearPD(x)$mat), ignore_attr = TRUE)
+  }
+})
+
+test_that("lotriNearPD's posdefify rescale is exactly symmetric", {
+  # floating point rounding differs between X[j, i] * D[j] * D[i] and
+  # X[i, j] * D[i] * D[j]; with subnormal entries the difference is gross
+  x <- 2^-1074 * matrix(c(9, 12, 12, 16), 2, 2)
+  r <- lotriNearPD(x, posd.tol = 0.36)
+  expect_identical(r, t(r))
+  set.seed(42)
+  for (k in 1:50) {
+    n <- sample(3:8, 1)
+    a <- matrix(rnorm(2 * n), 2, n)
+    x <- crossprod(a)
+    diag(x) <- diag(x) * runif(n, 0.5, 1)
+    r <- lotriNearPD(x)
+    expect_identical(r, t(r))
+  }
+})
+
 test_that("lotriNearPD(only.values=TRUE) accepts input with dimnames", {
   ## The C wrapper used to copy the input's dimnames onto the result even
   ## when it was the length-n eigenvalue vector, which errors with
