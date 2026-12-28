@@ -310,17 +310,14 @@
       .parseThetaEstBadEsts(.env, .env$.dfToLine[.w], paste0("upper bounds cannot be -Inf: '", .env$df$name[.w], "'"))
     }
 
-    .w <- which(.env$df$upper == .env$df$est | .env$df$lower == .env$df$est)
-    if (length(.w) > 0) {
-      .parseThetaEstBadEsts(
-        .env,
-        .env$.dfToLine[.w],
-        paste0("estimate cannot be equal upper or lower bounds: '", .env$df$name[.w], "'")
-      )
-    }
-
+    # an estimate equal to a bound is accepted: a fit can end on a bound, and
+    # the code printed from that model has to parse again
     .w <- which(.env$df$upper < .env$df$est | .env$df$lower > .env$df$est)
     if (length(.w) > 0) {
+      # `.printErr()` only raises the recorded errors when this is set.  The
+      # checks above don't set it: rxode2 reports missing and infinite
+      # estimates itself, with the names of the parameters
+      .env$.hasErr <- TRUE
       .parseThetaEstBadEsts(
         .env,
         .env$.dfToLine[.w],
