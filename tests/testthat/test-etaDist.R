@@ -337,3 +337,74 @@ test_that("lotriEtaDistNormalize() matches arguments by name", {
   expect_identical(.l$text, lotriEtaDistNormalize(quote(dgamma(a, b)))$text)
   expect_error(lotriEtaDistNormalize(c("dgamma(a, b)", "dexp(a)")), "single distribution call")
 })
+
+test_that("lotriEtaDistNormalize() handles bare names and refuses non-calls", {
+  .n <- lotriEtaDistNormalize(quote(stdNormal))
+  expect_identical(.n$text, "stdNormal()")
+  expect_length(.n$args, 0L)
+  expect_error(lotriEtaDistNormalize(3), "must be a distribution call")
+  expect_error(lotriEtaDistNormalize(quote(stats::dgamma(a, b))), "unsupported eta distribution")
+})
+
+test_that("dist() takes a quoted name but not an expression", {
+  .x <- lotri({
+    dist("eta.cl") ~ dgamma(a, b)
+  })
+  expect_equal(dimnames(.x)[[1]], "eta.cl")
+  expect_equal(attr(.x, "lotriEtaDists"), "dgamma(a, b)")
+  expect_error(suppressMessages(lotri({
+    eta.cl ~ 1
+    dist(1 + 2) ~ dgamma(a, b)
+  })))
+  expect_error(
+    .fCallEtaDist(quote(dist(1 + 2) ~ dgamma(a, b)), new.env()),
+    "takes a random effect name, not '1 + 2'",
+    fixed = TRUE
+  )
+  ## an unbraced line that implies nothing is returned as is
+  .bad <- quote(dist(a, b) ~ dgamma(a, b))
+  expect_identical(.lotriEtaDistImplyVariance(.bad), .bad)
+  expect_identical(.lotriEtaDistImplyVariance(quote(a)), quote(a))
+})
+
+test_that("a correlation block that is not positive definite is refused", {
+  expect_error(
+    lotri({
+      eta.a + eta.b + eta.c ~ c(1,
+                                0.9, 1,
+                                0.9, -0.9, 1)
+      dist(eta.a) ~ dgamma(a, b)
+    }),
+    "not positive definite"
+  )
+})
+
+test_that("a declaration is only resolved against a matrix that names the eta", {
+  .d <- list(list(name = "eta.cl", info = lotriEtaDistNormalize(quote(dexp(r)))))
+  .m <- matrix(1, 1, 1, dimnames = list("eta.v", "eta.v"))
+  expect_error(.lotriResolveEtaDists(.m, .d), "unknown random effect: 'eta.cl'")
+  .l <- list(other = 1, id = matrix(1, 1, 1, dimnames = list("eta.cl", "eta.cl")))
+  .r <- .lotriResolveEtaDists(.l, .d)
+  expect_equal(.r$other, 1)
+  expect_equal(attr(.r$id, "lotriEtaDists"), "dexp(r)")
+})
+
+test_that("print() shows the declared distributions", {
+  .x <- lotri({
+    eta.v ~ 0.1
+    dist(eta.cl) ~ dgamma(aCl, bCl)
+  })
+  .out <- paste(capture.output(print(.x)), collapse = "\n")
+  expect_match(.out, "declares non-normal random effect distributions", fixed = TRUE)
+  expect_match(.out, "dgamma(aCl, bCl)", fixed = TRUE)
+  ## the raw attribute itself is not printed
+  expect_no_match(.out, "lotriEtaDists", fixed = TRUE)
+})
+
+test_that("a declaration that cannot be deparsed warns and is dropped", {
+  .m <- matrix(1, 1, 1, dimnames = list("eta.cl", "eta.cl"))
+  attr(.m, "lotriEtaDists") <- "dgamma(a,"
+  expect_warning(.r <- .lotriGetEtaDistLines(.m), "cannot deparse the distribution declared on 'eta.cl'")
+  expect_length(.r, 0L)
+  expect_length(.lotriGetEtaDistLines(list(1, .m[, , drop = FALSE])), 0L)
+})
