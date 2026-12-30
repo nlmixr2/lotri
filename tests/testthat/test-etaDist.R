@@ -352,10 +352,11 @@ test_that("dist() takes a quoted name but not an expression", {
   })
   expect_equal(dimnames(.x)[[1]], "eta.cl")
   expect_equal(attr(.x, "lotriEtaDists"), "dgamma(a, b)")
-  expect_error(suppressMessages(lotri({
+  .call <- quote(lotri({
     eta.cl ~ 1
     dist(1 + 2) ~ dgamma(a, b)
-  })))
+  }))
+  expect_error(suppressMessages(eval(.call)))
   expect_error(
     .fCallEtaDist(quote(dist(1 + 2) ~ dgamma(a, b)), new.env()),
     "takes a random effect name, not '1 + 2'",
@@ -406,5 +407,5 @@ test_that("a declaration that cannot be deparsed warns and is dropped", {
   attr(.m, "lotriEtaDists") <- "dgamma(a,"
   expect_warning(.r <- .lotriGetEtaDistLines(.m), "cannot deparse the distribution declared on 'eta.cl'")
   expect_length(.r, 0L)
-  expect_length(.lotriGetEtaDistLines(list(1, .m[, , drop = FALSE])), 0L)
+  expect_length(.lotriGetEtaDistLines(list(1, .m[1, 1, drop = FALSE])), 0L)
 })
